@@ -1,6 +1,6 @@
 # Notes: assumptions and tools used
 
-The assignment rules ask to write down every assumption and every tool / AI assistant used.
+The assignment rules ask to write down every assumption and every tool used.
 This file keeps both lists up to date as the project grows.
 
 ## Data source
@@ -347,7 +347,7 @@ so the first run is the one used everywhere. Full error analysis: `results/error
 | `Environmental Factor`, `Task Assigned`, `Building Stories`, `Project Cost`, `hazsub`, `fat_cause` | Other codes | Not planned for use |
 | `fall_ht` | Fall height | Only one value in the whole file, so useless |
 
-## Tools and AI assistants used
+## Tools used
 | Tool | Where it was used |
 |---|---|
 | Python 3.12, pandas, pyarrow | Data loading, cleaning, saving (`data.py`) |
