@@ -1,14 +1,3 @@
----
-title: Hazard Lens
-emoji: 🦺
-colorFrom: blue
-colorTo: yellow
-sdk: docker
-app_port: 7860
-pinned: false
-short_description: Pre-task safety briefing from past accident reports
----
-
 # Hazard Lens: pre-task safety warnings from accident reports (Case 5)
 
 Turns free-text OSHA construction accident reports into structured causes, and warns a site team
@@ -82,7 +71,7 @@ Start-up takes about 30 seconds (loading the models). The first start downloads 
 (about 1.5 GB in total) from Hugging Face; after that it runs offline. A new query takes about 5 seconds on
 a laptop CPU; the example searches answer at once. No GPU is needed: the labels are read from the saved `data/llm_predictions.csv`.
 
-With Docker (the same image runs the Hugging Face Space). The models are downloaded while building, so the
+With Docker. The models are downloaded while building, so the
 container starts offline:
 
 ```
@@ -90,7 +79,7 @@ docker build -t hazard-lens .
 docker run -p 7860:7860 hazard-lens
 ```
 
-Then open http://localhost:7860. It needs about 3 GB of memory.
+Then open http://localhost:7860. It uses about 1 GB of memory; the image is about 5 GB.
 
 ## LLM extraction on Google Colab (one time only)
 
@@ -142,7 +131,7 @@ Download the file from the version's **Output** tab.
 | `analyze.py` | Task 3: which activity-cause pairs come up most, death share with intervals |
 | `app.py` | The demo: FastAPI service for the pre-task warning |
 | `frontend/index.html` | The demo page (one file, calls the API) |
-| `Dockerfile` | Container for the demo, used for the Hugging Face Space |
+| `Dockerfile` | Container for the demo (any server with Docker) |
 | `retrieve.py` | Task 4: pre-task warning (BM25 + embeddings + re-ranker), quotes 3 past accidents and their missing controls |
 | `data/test_queries.csv` | The 20 test queries for the warning tool |
 | `results/error_analysis.md` | What the LLM gets wrong and why |

@@ -1,9 +1,9 @@
-# Container for the demo (app.py). Used for the Hugging Face Space; works on any server with Docker.
+# Container for the demo (app.py). Works on any server with Docker.
 #   docker build -t hazard-lens .
 #   docker run -p 7860:7860 hazard-lens      then open http://localhost:7860
 FROM python:3.12-slim
 
-# Hugging Face Spaces run the container as user 1000
+# Run as a normal user, not root
 RUN useradd -m -u 1000 user
 USER user
 ENV HOME=/home/user \
