@@ -1,0 +1,7 @@
+answer_key,caught_in_between,electrocution,fall_from_height,other,struck_by,unclear
+caught_in_between,11,0,1,0,3,3
+electrocution,0,16,1,0,0,0
+fall_from_height,4,0,59,0,2,5
+other,0,0,2,5,0,2
+struck_by,1,0,4,0,23,6
+unclear,0,0,0,0,1,0

@@ -1,0 +1,5 @@
+field,records,percent_agree,cohen_kappa
+cause,50,1.0,1.0
+activity,50,0.96,0.9553172475424486
+equipment,50,1.0,1.0
+missing_control,50,0.98,0.9540863177226813

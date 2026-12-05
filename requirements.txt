@@ -1,0 +1,6 @@
+pandas>=2.0
+pyarrow>=14.0
+rank-bm25>=0.2
+sentence-transformers>=3.0
+fastapi>=0.110
+uvicorn>=0.29

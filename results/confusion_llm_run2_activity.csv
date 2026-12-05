@@ -1,0 +1,14 @@
+answer_key,concrete_masonry,demolition,electrical_work,equipment_operation,excavation_trenching,finishing,framing_carpentry,material_handling,not_stated,other,road_work,roofing,steel_erection
+concrete_masonry,5,0,0,1,0,0,0,0,1,0,0,0,0
+demolition,1,4,0,0,0,2,0,2,0,0,0,0,0
+electrical_work,0,0,6,0,0,0,0,0,0,2,0,0,0
+equipment_operation,0,0,0,0,1,0,0,0,0,0,0,0,0
+excavation_trenching,2,0,0,0,5,0,0,1,2,0,1,0,0
+finishing,0,0,0,0,0,6,0,4,0,0,0,1,1
+framing_carpentry,3,0,0,0,0,1,10,0,0,0,0,3,1
+material_handling,3,0,0,0,0,0,0,8,2,0,0,1,0
+not_stated,0,0,0,1,0,0,0,1,15,0,0,0,2
+other,1,0,0,0,0,0,1,4,6,1,2,2,2
+road_work,0,0,0,0,0,0,0,0,1,0,4,0,0
+roofing,0,0,0,0,0,0,0,0,1,2,0,12,0
+steel_erection,0,0,0,0,0,0,0,0,0,0,0,0,11

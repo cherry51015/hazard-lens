@@ -1,0 +1,8 @@
+answer_key,electrical_safety,equipment_setup,fall_protection,load_securing,unclear
+cave_in_protection,0,0,0,0,1
+electrical_safety,1,0,0,0,3
+equipment_setup,0,1,0,0,7
+fall_protection,0,0,2,0,13
+load_securing,0,0,0,1,5
+machine_guarding_lockout,0,0,0,0,1
+unclear,0,0,0,0,114

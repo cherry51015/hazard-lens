@@ -1,0 +1,8 @@
+answer_key,cave_in_protection,electrical_safety,equipment_setup,fall_protection,load_securing,traffic_control,unclear
+cave_in_protection,1,0,0,0,0,0,0
+electrical_safety,0,1,0,0,0,0,3
+equipment_setup,0,1,2,0,0,0,5
+fall_protection,0,0,0,13,1,0,1
+load_securing,0,0,0,1,3,0,2
+machine_guarding_lockout,0,0,0,0,0,0,1
+unclear,0,0,0,1,0,2,111

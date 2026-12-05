@@ -1,0 +1,21 @@
+query_id,query,what_a_good_result_looks_like
+Q01,Shuttering for a bridge pier at 8 m height with a crane working nearby,Falls from formwork or height; struck by a crane load
+Q02,Excavating a 3 m deep trench to lay a water pipeline,Trench cave-in or worker buried
+Q03,Night-time asphalt paving on a highway lane with traffic passing,Worker hit by a vehicle or paving equipment on a road
+Q04,Lifting precast girders with a mobile crane,Crane load falls or crane tips over
+Q05,Erecting and dismantling a steel scaffold on a building facade,Fall from scaffold or scaffold collapse
+Q06,Fixing roof sheets on a factory shed,Fall from a roof or through a skylight or sheet
+Q07,Installing a new electrical panel and pulling cables in a live building,Electric shock while working on wiring or a panel
+Q08,Excavator digging near overhead power lines,Equipment or worker contacts a power line
+Q09,Demolishing an old concrete wall with a breaker,Struck by falling debris or a wall collapse
+Q10,Tying rebar on top of a column cage,Fall from rebar or rebar cage collapse
+Q11,Pouring concrete for a slab using a concrete pump,Pump boom or hose hits a worker; fall during pour
+Q12,Welding inside a closed tank,Fire or explosion or bad air in a confined space
+Q13,Reversing dump trucks unloading soil on site,Worker run over by a backing truck
+Q14,Working from an extension ladder to fix gutters,Fall from a ladder
+Q15,Connecting steel beams at the top of a structural frame,Fall during steel erection
+Q16,Cleaning a concrete mixer drum,Caught in moving machine parts
+Q17,Unloading pipes from a truck with a forklift,Struck or crushed by a falling load during unloading
+Q18,Working in a manhole on a sewer line,Bad air or cave-in in a manhole or sewer
+Q19,Cutting tiles with an angle grinder,Cut by a power tool
+Q20,Painting a high wall from a scissor lift,Fall from or tip-over of an aerial or scissor lift

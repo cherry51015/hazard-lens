@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hazard Lens</title>
+<style>
+  :root {
+    --black: #030407;
+    --panel: #0c0f17;
+    --panel2: #111624;
+    --line: #1f2533;
+    --blue: #1558C9;
+    --blue-soft: #5b8ff0;
+    --lime: #D4FF24;
+    --text: #eef1f7;
+    --muted: #9aa3b5;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--black); color: var(--text);
+         font-family: "Segoe UI", Arial, sans-serif; line-height: 1.55; }
+  a { color: var(--lime); }
+  button { font-family: inherit; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  .serif { font-family: Georgia, "Times New Roman", serif; }
+
+  /* top bar */
+  nav { display: flex; justify-content: space-between; align-items: center; padding: 18px 0; gap: 16px; }
+  .brand { font-weight: 800; letter-spacing: 3px; font-size: 14px; }
+  .brand span { color: var(--lime); }
+  nav .links a { color: var(--muted); text-decoration: none; margin-left: 22px; font-size: 14px; }
+  nav .links a:hover { color: var(--lime); }
+
+  /* hero */
+  .hero { display: grid; grid-template-columns: 1.05fr 1fr; gap: 24px; align-items: center; padding: 30px 0 10px; }
+  .kicker { display: inline-block; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--lime);
+            border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; }
+  h1 { margin: 14px 0 16px; font-weight: 400; line-height: 1.02; }
+  h1 .l1 { display: block; font-family: Georgia, serif; font-style: italic; font-size: 70px; color: var(--lime); }
+  h1 .l2 { display: block; font-family: Georgia, serif; font-size: 50px; }
+  .lead { color: #c3cad8; max-width: 480px; font-size: 17px; margin: 0 0 24px; }
+  .cta { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn { display: inline-block; padding: 13px 24px; font-size: 15px; font-weight: 700; border-radius: 999px;
+         border: 0; cursor: pointer; text-decoration: none; }
+  .btn.lime { background: var(--lime); color: var(--black); }
+  .btn.ghost { background: transparent; color: var(--text); border: 1px solid var(--line); }
+  .btn:hover { filter: brightness(0.92); }
+  .btn.ghost:hover { border-color: var(--lime); color: var(--lime); }
+  .hero svg { width: 100%; height: auto; }
+
+  /* proof strip */
+  .proof { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line);
+           border: 1px solid var(--line); border-radius: 16px; overflow: hidden; margin: 26px 0 10px; }
+  .proof div { background: var(--panel); padding: 18px 20px; }
+  .proof b { display: block; font-size: 26px; font-family: Georgia, serif; color: var(--lime); font-weight: 400; }
+  .proof span { font-size: 14px; color: var(--muted); }
+
+  /* how it works */
+  .section-title { font-family: Georgia, serif; font-weight: 400; font-size: 32px; margin: 54px 0 6px; }
+  .section-title em { color: var(--lime); }
+  .section-sub { color: var(--muted); margin: 0 0 20px; }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .step { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 22px; }
+  .step .num { width: 36px; height: 36px; border-radius: 50%; background: var(--lime); color: var(--black);
+               font-weight: 800; display: flex; align-items: center; justify-content: center; margin-bottom: 12px; }
+  .step b { display: block; font-size: 17px; margin-bottom: 4px; }
+  .step p { margin: 0; color: var(--muted); font-size: 15px; }
+
+  /* search */
+  .search { margin-top: 54px; background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 28px; }
+  .search h2 { margin: 0 0 4px; font-family: Georgia, serif; font-weight: 400; font-size: 30px; }
+  .search .help { color: var(--muted); margin: 0 0 16px; }
+  .row { display: flex; gap: 12px; }
+  input { flex: 1; min-width: 0; padding: 16px 20px; font-size: 16px; color: var(--text); background: var(--black);
+          border: 1px solid var(--line); border-radius: 999px; outline: none; }
+  input::placeholder { color: #69728a; }
+  input:focus { border-color: var(--lime); }
+  .examples-label { margin: 18px 0 8px; font-size: 14px; color: var(--muted); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { padding: 8px 15px; font-size: 14px; color: var(--text); background: var(--black);
+          border: 1px solid var(--line); border-radius: 999px; cursor: pointer; }
+  .chip:hover { border-color: var(--lime); color: var(--lime); }
+  .hint { color: #ffb4a8; margin: 10px 0 0; font-size: 14px; min-height: 1em; }
+
+  /* loading */
+  .loading { margin: 30px 0; padding: 24px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); }
+  .loading p { margin: 0 0 12px; }
+  .track { height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
+  .track i { display: block; height: 100%; width: 0; background: var(--lime); transition: width 0.6s ease; }
+
+  /* results */
+  #out { padding-bottom: 40px; scroll-margin-top: 20px; }
+  .brief-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap;
+                margin: 46px 0 18px; }
+  .brief-head .label { font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: var(--lime); }
+  .brief-head h2 { margin: 4px 0 0; font-family: Georgia, serif; font-weight: 400; font-size: 30px; }
+  .tools { display: flex; gap: 8px; }
+  .tools button { padding: 9px 16px; font-size: 14px; border-radius: 999px; cursor: pointer;
+                  background: transparent; color: var(--text); border: 1px solid var(--line); }
+  .tools button:hover { border-color: var(--lime); color: var(--lime); }
+  .note { margin: 0 0 18px; padding: 14px 18px; border-radius: 12px; border: 1px solid var(--blue-soft); color: #c9d8f8; }
+  .grid2 { display: grid; grid-template-columns: 1.3fr 1fr; gap: 16px; }
+  .box { border-radius: 18px; padding: 22px 24px; }
+  .box h3 { margin: 0 0 2px; font-size: 20px; }
+  .box .sub { font-size: 14px; margin-bottom: 10px; }
+  .dangers { background: var(--blue); color: #fff; }
+  .dangers .sub { color: #d6e2fb; }
+  .hazard { padding: 12px 0; border-top: 1px solid rgba(255,255,255,0.22); }
+  .hazard b { font-size: 16px; }
+  .hazard .meta { font-size: 14px; color: #e3ebfb; }
+  .hazard a { color: var(--lime); }
+  .bar { height: 7px; background: rgba(255,255,255,0.2); border-radius: 4px; margin-top: 8px; overflow: hidden; }
+  .bar i { display: block; height: 100%; background: var(--lime); }
+  .checks { background: var(--lime); color: var(--black); }
+  .checks .sub { color: #3a4210; }
+  .checks ul { margin: 8px 0 4px; padding: 0; list-style: none; }
+  .checks li { margin: 10px 0; padding-left: 30px; position: relative; }
+  .checks li::before { content: ""; position: absolute; left: 0; top: 2px; width: 18px; height: 18px;
+                       border: 2px solid var(--black); border-radius: 4px; }
+  .checks a { color: var(--black); font-weight: 700; }
+  .checks .quote-small { display: block; font-size: 14px; font-style: italic; }
+  .checks .plain { font-size: 15px; margin: 8px 0; }
+  .checks .also { margin-top: 14px; padding-top: 10px; border-top: 1px solid rgba(3,4,7,0.2); font-size: 14px; font-weight: 700; }
+
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 22px 24px; margin: 14px 0; }
+  .card-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .card-title { font-size: 18px; font-weight: 700; }
+  .match { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 700; }
+  .match .dots { display: flex; gap: 4px; }
+  .match .dots i { width: 22px; height: 7px; border-radius: 4px; background: var(--line); }
+  .match .dots i.on { background: var(--lime); }
+  .why { font-size: 14px; color: var(--muted); margin: 4px 0 12px; }
+  .quote { border-left: 3px solid var(--lime); padding-left: 16px; color: #dde2ec; font-size: 16px; }
+  .facts { margin-top: 14px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .fact { background: var(--panel2); border-radius: 10px; padding: 10px 12px; }
+  .fact span { display: block; font-size: 12px; color: var(--muted); }
+  .ctl { margin-top: 14px; font-size: 15px; }
+  .ctl b { color: var(--lime); }
+  .ctl.none { color: var(--muted); }
+  .card-foot { margin-top: 14px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .rid { font-size: 13px; color: var(--muted); }
+  .linkbtn { background: none; border: 0; color: var(--lime); cursor: pointer; font-size: 14px; padding: 0; text-decoration: underline; }
+
+  /* full report pop-up */
+  .modal { position: fixed; inset: 0; background: rgba(3,4,7,0.8); display: none; align-items: center;
+           justify-content: center; padding: 20px; z-index: 10; }
+  .modal.open { display: flex; }
+  .modal-body { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; max-width: 720px; width: 100%;
+                max-height: 85vh; overflow: auto; padding: 26px; }
+  .modal-body h3 { margin: 0 0 12px; font-family: Georgia, serif; font-weight: 400; font-size: 26px; }
+  .modal-body .close { float: right; }
+
+  footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); padding: 20px 0 40px; margin-top: 30px;
+           display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+  footer a { color: var(--muted); }
+
+  @media (max-width: 860px) {
+    .hero, .grid2, .steps { grid-template-columns: 1fr; }
+    .proof { grid-template-columns: 1fr 1fr; }
+    .facts { grid-template-columns: 1fr; }
+    h1 .l1 { font-size: 52px; } h1 .l2 { font-size: 38px; }
+    .row { flex-direction: column; }
+    nav .links a { margin-left: 14px; }
+  }
+  @media print {
+    nav, .hero, .proof, #how, .search, .tools, footer, .linkbtn { display: none !important; }
+    body { background: #fff; color: #000; }
+    .card, .box, .fact { border: 1px solid #999; background: #fff !important; color: #000 !important; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <nav>
+    <div class="brand">HAZARD<span>.</span>LENS</div>
+    <div class="links"><a href="#how">How it works</a><a href="#try">Try it</a></div>
+  </nav>
+
+  <section class="hero">
+    <div>
+      <div class="kicker">Pre-task safety briefing</div>
+      <h1><span class="l1">Know the risk</span><span class="l2">before work starts</span></h1>
+      <p class="lead">Type the job your crew is doing tomorrow. Hazard Lens finds real accidents from similar
+        jobs, shows what went wrong, and lists the safety steps those reports say were missing.
+        Your toolbox talk is then built on real cases, not generic rules.</p>
+      <div class="cta">
+        <a class="btn lime" href="#try">Try it now</a>
+        <button class="btn ghost" onclick="runExample(0)">See an example</button>
+      </div>
+    </div>
+
+    <!-- Road and bridge site: deck on piers, a crane lifting a girder, a paver and a worker in a hard hat -->
+    <svg viewBox="0 0 520 380" role="img" aria-label="Bridge construction with a crane, a paver and a worker">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#1558C9" stop-opacity="0.55"/>
+          <stop offset="1" stop-color="#030407" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <circle cx="300" cy="170" r="150" fill="url(#sky)"/>
+      <g stroke="#D4FF24" stroke-width="3" fill="none">
+        <path d="M120 300 L120 70 L140 70 L140 300"/>
+        <path d="M120 90 L140 110 M140 90 L120 110 M120 130 L140 150 M140 130 L120 150 M120 170 L140 190 M140 170 L120 190 M120 210 L140 230 M140 210 L120 230 M120 250 L140 270 M140 250 L120 270"/>
+        <path d="M80 70 L390 70 M130 70 L130 40 L80 70 M130 40 L390 70"/>
+        <path d="M330 70 L330 150"/>
+      </g>
+      <rect x="66" y="66" width="22" height="18" fill="#D4FF24"/>
+      <rect x="282" y="150" width="96" height="12" rx="2" fill="#1558C9" stroke="#D4FF24" stroke-width="2"/>
+      <path d="M330 150 L300 150 M330 150 L360 150" stroke="#D4FF24" stroke-width="2"/>
+      <rect x="40" y="226" width="460" height="16" fill="#1558C9"/>
+      <rect x="40" y="222" width="460" height="4" fill="#D4FF24"/>
+      <rect x="200" y="242" width="22" height="76" fill="#0f3e8f"/>
+      <rect x="360" y="242" width="22" height="76" fill="#0f3e8f"/>
+      <rect x="470" y="242" width="22" height="76" fill="#0f3e8f"/>
+      <path d="M352 242 L352 300 M390 242 L390 300" stroke="#D4FF24" stroke-width="2" stroke-dasharray="6 5"/>
+      <rect x="402" y="196" width="62" height="26" rx="4" fill="#D4FF24"/>
+      <rect x="414" y="182" width="26" height="16" rx="2" fill="none" stroke="#D4FF24" stroke-width="3"/>
+      <circle cx="414" cy="222" r="6" fill="#030407" stroke="#D4FF24" stroke-width="2"/>
+      <circle cx="452" cy="222" r="6" fill="#030407" stroke="#D4FF24" stroke-width="2"/>
+      <g>
+        <circle cx="262" cy="190" r="9" fill="#eef1f7"/>
+        <path d="M250 188 Q262 172 274 188 Z" fill="#D4FF24"/>
+        <rect x="248" y="186" width="28" height="4" rx="2" fill="#D4FF24"/>
+        <rect x="254" y="200" width="16" height="22" rx="3" fill="#1558C9" stroke="#D4FF24" stroke-width="2"/>
+      </g>
+      <path d="M0 318 L520 318" stroke="#1f2533" stroke-width="3"/>
+      <path d="M60 318 L70 292 L80 318 Z" fill="#D4FF24"/>
+      <path d="M96 318 L106 292 L116 318 Z" fill="#D4FF24"/>
+      <path d="M64 308 L76 308 M100 308 L112 308" stroke="#030407" stroke-width="3"/>
+    </svg>
+  </section>
+
+  <div class="proof">
+    <div><b>1,067</b><span>real construction accident reports searched</span></div>
+    <div><b>92%</b><span>of top results judged useful in testing</span></div>
+    <div><b>100%</b><span>of each warning quoted from real reports</span></div>
+    <div><b>Private</b><span>runs on your own server, no cloud AI</span></div>
+  </div>
+
+  <section id="how">
+    <h2 class="section-title">How it <em>works</em></h2>
+    <p class="section-sub">Three steps, about five seconds.</p>
+    <div class="steps">
+      <div class="step"><div class="num">1</div><b>Describe the job</b>
+        <p>One sentence about tomorrow's work: what the crew will do, where, and with which machines.</p></div>
+      <div class="step"><div class="num">2</div><b>See similar accidents</b>
+        <p>It reads 1,067 real reports and picks the ones closest to your job, with their own words.</p></div>
+      <div class="step"><div class="num">3</div><b>Brief the crew</b>
+        <p>Use the main dangers and the safety checks in your toolbox talk. Print it or share the link.</p></div>
+    </div>
+  </section>
+
+  <section class="search" id="try">
+    <h2>What work is planned for tomorrow?</h2>
+    <p class="help">Say what the crew will do, where, and with which equipment. Details like depth, height or
+      nearby machines give better matches.</p>
+    <div class="row">
+      <input id="q" placeholder="e.g. Laying a water pipe in a 3 m deep trench next to an excavator"
+             onkeydown="if (event.key === 'Enter') go()">
+      <button class="btn lime" onclick="go()">Show me the risks</button>
+    </div>
+    <p class="hint" id="hint"></p>
+    <div class="examples-label">Not sure what to type? Try one of these:</div>
+    <div class="chips" id="chips"></div>
+  </section>
+
+  <div id="out"></div>
+
+  <footer>
+    <div>Source: OSHA construction accident reports, United States, 2015&ndash;2017. Dangers come from the
+      closest reports; a safety step is shown only when a report says it was missing.
+      This supports a toolbox talk; it is not a full risk assessment.</div>
+    <div><a href="/docs">API for developers</a></div>
+  </footer>
+</div>
+
+<div class="modal" id="modal" onclick="if (event.target === this) closeRecord()">
+  <div class="modal-body" id="modal-body"></div>
+</div>
+
+<script>
+// Same list as EXAMPLES in app.py; replaced by /examples when the service answers.
+let examples = [
+  "Working in a trench to connect a sewer pipe",
+  "Lifting steel beams with a mobile crane",
+  "Road crew working behind a reversing dump truck",
+  "Erecting and dismantling a steel scaffold on a building facade",
+  "Working from a ladder to fix gutters",
+  "Replacing an electrical panel in a building",
+];
+let latest = 0;   // only the newest search is shown, even if an older one answers later
+
+function esc(s) { const d = document.createElement('div'); d.textContent = s == null ? '' : s; return d.innerHTML; }
+function nice(v) { const t = String(v).replace(/_/g, ' '); return esc(t.charAt(0).toUpperCase() + t.slice(1)); }
+function recordLink(id) { return '<a href="#" data-record="' + esc(id) + '">' + esc(id) + '</a>'; }
+
+function showChips() {
+  document.getElementById('chips').innerHTML = examples.map((e, i) =>
+    '<button class="chip" onclick="runExample(' + i + ')">' + esc(e) + '</button>').join('');
+}
+function runExample(i) { document.getElementById('q').value = examples[i]; go(); }
+
+// How close a past accident is, in words (from the re-ranker's 0-1 match score)
+function matchLevel(score) {
+  if (score >= 0.6) return ['Very close match', 3];
+  if (score >= 0.25) return ['Close match', 2];
+  return ['Related case', 1];
+}
+
+async function go() {
+  const query = document.getElementById('q').value.trim();
+  const hint = document.getElementById('hint');
+  if (query.split(/\s+/).filter(Boolean).length < 3) {
+    hint.textContent = 'Please describe the job in a few more words, for example "Working in a trench to lay a pipe".';
+    return;
+  }
+  hint.textContent = '';
+  const mine = ++latest;
+  const out = document.getElementById('out');
+  out.innerHTML = '<div class="loading"><p id="stage">Searching 1,067 accident reports...</p>'
+                + '<div class="track"><i id="track"></i></div></div>';
+  out.scrollIntoView();
+  const stages = ['Searching 1,067 accident reports...', 'Comparing the closest cases with your job...',
+                  'Preparing your safety briefing...'];
+  let step = 0;
+  const timer = setInterval(() => {
+    step++;
+    const s = document.getElementById('stage'), t = document.getElementById('track');
+    if (s) s.textContent = stages[Math.min(Math.floor(step / 3), 2)];
+    if (t) t.style.width = Math.min(8 + step * 9, 92) + '%';
+  }, 600);
+  setTimeout(() => { const t = document.getElementById('track'); if (t) t.style.width = '8%'; }, 30);
+
+  let res, w;
+  try {
+    res = await fetch('/warn', {method: 'POST', headers: {'Content-Type': 'application/json'},
+                                body: JSON.stringify({query})});
+    w = await res.json();
+  } catch (e) {
+    clearInterval(timer);
+    if (mine === latest) out.innerHTML = '<div class="loading"><p>The service is not reachable right now. Please try again in a minute.</p></div>';
+    return;
+  }
+  clearInterval(timer);
+  if (mine !== latest) return;
+  if (!res.ok) {
+    out.innerHTML = '';
+    hint.textContent = 'Please describe the job in a few words (5 to 300 characters).';
+    return;
+  }
+  history.replaceState(null, '', '?q=' + encodeURIComponent(query));
+  out.innerHTML = render(w);
+  out.scrollIntoView();
+}
+
+function render(w) {
+  let html = '<div class="brief-head"><div><div class="label">Safety briefing</div>'
+           + '<h2>' + esc(w.query) + '</h2></div>'
+           + '<div class="tools"><button onclick="window.print()">Print</button>'
+           + '<button onclick="copyLink(this)">Copy link</button></div></div>';
+
+  if (w.weak_match) {
+    html += '<div class="note"><b>Only loosely related cases found.</b> Add more detail, such as the equipment, '
+         + 'height or depth, for closer matches. The cases below are still worth a read.</div>';
+  }
+
+  // Main dangers (from the 10 most similar reports) and the safety checks the reports name
+  const total = 10;
+  html += '<div class="grid2"><div class="box dangers"><h3>Main dangers</h3>'
+       + '<div class="sub">What happened in the 10 accidents most similar to this job</div>';
+  w.hazards.forEach(h => {
+    const n = h.in_top_reports.length + h.in_next_reports.length;
+    html += '<div class="hazard"><b>' + esc(h.hazard) + '</b>'
+         + '<div class="meta">In ' + n + ' of the ' + total + ' similar accidents'
+         + (h.deaths_described ? ' &middot; ' + h.deaths_described + (h.deaths_described === 1 ? ' death' : ' deaths') : '')
+         + (h.equipment.length ? ' &middot; equipment: ' + esc(h.equipment.join(', ').replace(/_/g, ' ')) : '')
+         + '</div><div class="bar"><i style="width:' + (n * 100 / total) + '%"></i></div></div>';
+  });
+  html += '</div><div class="box checks"><h3>Check before work starts</h3>'
+       + '<div class="sub">Safety steps these reports say were missing</div>';
+  const checks = w.controls.map(c => '<li><b>' + esc(c.name) + '</b><span class="quote-small">Missing in '
+       + c.record_ids.map(recordLink).join(', ') + '</span></li>');
+  const more = w.controls_in_next_reports.map(c => '<li><b>' + esc(c.name) + '</b>'
+       + c.records.map(r => '<span class="quote-small">"' + esc(r.control_quote) + '" (' + recordLink(r.record_id) + ')</span>').join('')
+       + '</li>');
+  if (checks.length) html += '<ul>' + checks.join('') + '</ul>';
+  if (more.length) html += (checks.length ? '<div class="also">Also seen in similar accidents</div>' : '') + '<ul>' + more.join('') + '</ul>';
+  if (!checks.length && !more.length) {
+    html += '<p class="plain">These reports do not name a missing safety step. Read the cases below to see what went wrong.</p>';
+  }
+  html += '</div></div>';
+
+  // The 3 closest accidents
+  html += '<h2 class="section-title">Real accidents <em>like this job</em></h2>'
+       + '<p class="section-sub">The three closest cases, in the words of the original report.</p>';
+  w.accidents.forEach((a, n) => {
+    const [label, level] = matchLevel(a.match_score);
+    html += '<div class="card"><div class="card-head"><div class="card-title">Case ' + (n + 1) + '</div>'
+         + '<div class="match" title="Match score ' + a.match_score.toFixed(2) + '">' + label
+         + '<span class="dots"><i class="on"></i><i class="' + (level > 1 ? 'on' : '') + '"></i><i class="'
+         + (level > 2 ? 'on' : '') + '"></i></span></div></div>'
+         + '<div class="why">' + esc(a.why_it_matches) + '</div>'
+         + '<div class="quote">"' + esc(a.quote) + '"</div>'
+         + '<div class="facts"><div class="fact"><span>What happened</span>' + nice(a.cause) + '</div>'
+         + '<div class="fact"><span>Type of work</span>' + nice(a.activity) + '</div>'
+         + '<div class="fact"><span>Equipment</span>' + nice(a.equipment) + '</div></div>'
+         + (a.control_quote
+              ? '<div class="ctl"><b>Missing safety step: ' + nice(a.missing_control) + '.</b> The report says: "'
+                + esc(a.control_quote) + '"</div>'
+              : '<div class="ctl none">The report does not say which safety step was missing.</div>')
+         + '<div class="card-foot"><span class="rid">Report ' + esc(a.record_id) + '</span>'
+         + '<button class="linkbtn" data-record="' + esc(a.record_id) + '">Read the full report</button></div>'
+         + '</div>';
+  });
+  return html;
+}
+
+function copyLink(b) {
+  navigator.clipboard.writeText(location.href).then(() => { b.textContent = 'Link copied'; },
+                                                    () => { b.textContent = 'Copy failed'; });
+}
+
+// Full report in a pop-up, for any element with data-record
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-record]');
+  if (!el) return;
+  e.preventDefault();
+  openRecord(el.dataset.record);
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeRecord(); });
+
+async function openRecord(id) {
+  const body = document.getElementById('modal-body');
+  body.innerHTML = '<p>Loading report ' + esc(id) + '...</p>';
+  document.getElementById('modal').classList.add('open');
+  try {
+    const r = await (await fetch('/record/' + encodeURIComponent(id))).json();
+    body.innerHTML = '<button class="tools close" onclick="closeRecord()" style="background:none;border:1px solid var(--line);'
+      + 'color:var(--text);border-radius:999px;padding:6px 14px;cursor:pointer">Close</button>'
+      + '<h3>Report ' + esc(r.record_id) + '</h3><p class="quote">' + esc(r.narrative) + '</p>'
+      + '<div class="facts"><div class="fact"><span>What happened</span>' + nice(r.cause) + '</div>'
+      + '<div class="fact"><span>Type of work</span>' + nice(r.activity) + '</div>'
+      + '<div class="fact"><span>Equipment</span>' + nice(r.equipment) + '</div></div>';
+  } catch (err) {
+    body.innerHTML = '<p>Could not load this report.</p>';
+  }
+}
+function closeRecord() { document.getElementById('modal').classList.remove('open'); }
+
+showChips();
+fetch('/examples').then(r => r.json()).then(list => { if (list.length) { examples = list; showChips(); } }).catch(() => {});
+
+// A link like /?q=planned+work runs that search straight away (easy to share a briefing)
+const shared = new URLSearchParams(location.search).get('q');
+if (shared) { document.getElementById('q').value = shared; go(); }
+</script>
+</body>
+</html>

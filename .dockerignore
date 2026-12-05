@@ -1,0 +1,11 @@
+.git
+__pycache__
+data/raw
+data/coded_fields.parquet
+data/llm_predictions_v2.csv
+data/baseline_predictions.csv
+labels
+slides_build
+results
+*.pptx
+NEXT_SESSION.md

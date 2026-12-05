@@ -1,0 +1,7 @@
+cause,hand_reports,hand_fatal_share,llm_reports,llm_fatal_share
+caught_in_between,18,0.67,17,0.71
+electrocution,17,0.94,17,0.94
+fall_from_height,70,0.71,71,0.7
+other,9,0.67,9,0.56
+struck_by,34,0.53,34,0.56
+unclear,1,1.0,1,1.0

@@ -1,0 +1,14 @@
+activity,reports,share_of_all_reports,fatal,nonfatal_serious,fatal_share,fatal_share_low,fatal_share_high,top_missing_control,top_missing_control_reports
+material_handling,198,0.186,139,59,0.7,0.63,0.76,load_securing,9
+roofing,161,0.151,115,46,0.71,0.64,0.78,fall_protection,35
+steel_erection,101,0.095,64,37,0.63,0.54,0.72,fall_protection,16
+concrete_masonry,90,0.084,59,31,0.66,0.55,0.75,fall_protection,4
+excavation_trenching,85,0.08,64,21,0.75,0.65,0.83,cave_in_protection,13
+finishing,79,0.074,57,22,0.72,0.61,0.81,fall_protection,8
+framing_carpentry,76,0.071,40,36,0.53,0.42,0.63,fall_protection,16
+other,67,0.063,46,21,0.69,0.57,0.78,fall_protection,12
+road_work,62,0.058,53,9,0.85,0.75,0.92,traffic_control,7
+not_stated,51,0.048,41,10,0.8,0.68,0.89,fall_protection,6
+electrical_work,47,0.044,40,7,0.85,0.72,0.93,electrical_safety,5
+demolition,30,0.028,23,7,0.77,0.59,0.88,fall_protection,2
+equipment_operation,20,0.019,18,2,0.9,0.7,0.97,equipment_setup,1

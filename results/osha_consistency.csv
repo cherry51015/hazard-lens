@@ -1,0 +1,5 @@
+records,system,agrees_with_osha_event_type
+test (149),answer_key,0.8322147651006712
+test (149),baseline,0.6845637583892618
+test (149),llm,0.7718120805369127
+all (1067),llm,0.8191190253045924

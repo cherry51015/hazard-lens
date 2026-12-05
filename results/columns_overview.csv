@@ -1,0 +1,30 @@
+column,filled,unique_values,dtype
+summary_nr,4847,4844,int64
+Event Date,4847,671,object
+Abstract Text,4847,4829,object
+Event Description,4847,4320,object
+Event Keywords,4847,4427,object
+con_end,4847,18,object
+Construction End Use,4847,18,object
+build_stor,4847,25,int64
+Building Stories,4847,25,object
+proj_cost,4847,8,object
+Project Cost,4847,8,object
+proj_type,4847,6,object
+Project Type,4847,6,object
+Degree of Injury,4847,2,object
+nature_of_inj,4847,20,int64
+Nature of Injury,4845,19,object
+part_of_body,4847,32,int64
+Part of Body,4845,29,object
+event_type,4847,15,int64
+Event type,4845,14,object
+evn_factor,4847,18,int64
+Environmental Factor,4840,17,object
+hum_factor,4847,19,int64
+Human Factor,4840,18,object
+task_assigned,4847,2,int64
+Task Assigned,4847,2,object
+hazsub,4847,31,object
+fat_cause,4847,30,int64
+fall_ht,4847,1,int64

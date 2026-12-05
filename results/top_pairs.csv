@@ -1,0 +1,11 @@
+activity,cause,reports,share_of_all_reports,fatal,nonfatal_serious,fatal_share,fatal_share_low,fatal_share_high,top_missing_control,top_missing_control_reports
+roofing,fall_from_height,144,0.135,100,44,0.69,0.61,0.76,fall_protection,35
+material_handling,fall_from_height,80,0.075,51,29,0.64,0.53,0.73,fall_protection,8
+framing_carpentry,fall_from_height,61,0.057,34,27,0.56,0.43,0.67,fall_protection,16
+material_handling,struck_by,61,0.057,46,15,0.75,0.63,0.84,load_securing,3
+steel_erection,fall_from_height,58,0.054,39,19,0.67,0.54,0.78,fall_protection,16
+excavation_trenching,caught_in_between,53,0.05,41,12,0.77,0.64,0.87,cave_in_protection,12
+finishing,fall_from_height,52,0.049,39,13,0.75,0.62,0.85,fall_protection,8
+concrete_masonry,fall_from_height,48,0.045,31,17,0.65,0.5,0.77,fall_protection,4
+other,fall_from_height,45,0.042,30,15,0.67,0.52,0.79,fall_protection,12
+road_work,struck_by,43,0.04,37,6,0.86,0.73,0.93,traffic_control,7
