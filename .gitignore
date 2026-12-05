@@ -8,5 +8,4 @@ __pycache__/
 
 # Deck build script and its images (the .pptx itself is kept)
 slides_build/
-NEXT_SESSION.md
 

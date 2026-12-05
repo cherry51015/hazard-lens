@@ -13,8 +13,9 @@ What this file does, in order:
      otherwise a random sample with SEED = 42).
   5. Saves the data in two separate files:
        - reports.parquet      -> record_id, narrative, is_test   (used by everything)
-       - coded_fields.parquet -> record_id + OSHA's coded columns (used ONLY by evaluate.py,
-                                 after the system is built)
+       - coded_fields.parquet -> record_id + OSHA's coded columns (test rows are opened only by
+                                 evaluate.py and analyze.py, after the system is built;
+                                 baseline.py uses non-test rows as a development check)
      Keeping coded fields in their own file is how we "lock" them away.
 
 Run:  python data.py
