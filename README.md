@@ -6,7 +6,7 @@ accidents: the main dangers, a checklist of the safety steps those reports say w
 3 most similar accidents quoted word for word with their record IDs. Nothing in it is made up, and it all
 runs on your own machine with open-weight models.
 
-| ▶ [Watch the demo video](https://drive.google.com/file/d/13hkpMGlB2wDBcCjswPkWBkxHKJFOYBCv/view?usp=sharing) | 📊 [Slides](Case5_presentation.pptx) | 🚀 [Run it in 4 commands](#run-the-demo) | 📝 [Every decision](NOTES.md) |
+| ▶ [Watch the demo video](https://drive.google.com/file/d/13hkpMGlB2wDBcCjswPkWBkxHKJFOYBCv/view?usp=sharing) | 📊 [Slides](https://docs.google.com/presentation/d/1A71S7h2BU4qezqP82Fv-vM-6xD5KgXIJ/edit?usp=sharing) | 🚀 [Run it in 4 commands](#run-the-demo) | 📝 [Every decision](NOTES.md) |
 |---|---|---|---|
 
 ![The safety briefing for "Working in a trench to connect a sewer pipe"](docs/demo.png)
@@ -259,6 +259,6 @@ On Kaggle: upload the same three files as a dataset, choose **GPU T4 x2**, copy 
 | `results/` | All scores, confusion matrices, judgements, error analysis and risk analysis |
 | `design_multilingual.md` | Adapting the system to near-misses in English, Hindi and Marathi |
 | `NOTES.md` | Every assumption and decision, and every tool used |
-| `Case5_presentation.pptx` | The slides |
+| `Case5_presentation.pptx` | The slides (also on [Google Slides](https://docs.google.com/presentation/d/1A71S7h2BU4qezqP82Fv-vM-6xD5KgXIJ/edit?usp=sharing)) |
 
 Data: [OSHA Accident and Injury Data 2015–2017](https://www.kaggle.com/datasets/ruqaiyaship/osha-accident-and-injury-data-1517) (Kaggle).
